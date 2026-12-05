@@ -1,120 +1,116 @@
-# 🔮 3D AI Portfolio & Secure Admin Portal (MERN Stack)
+<div align="center">
 
-A premium, interactive personal developer portfolio featuring a glassmorphism design system, theme-aware holographic particle video backdrops, dynamic binary PDF resume database streaming, and a secure passcode-guarded administrative CRUD dashboard with drag-and-drop Cloudinary uploading.
+# 3D AI Developer Portfolio & Secure Admin Portal
 
-### 🌐 Live Deployment
-* **🔗 Website (Vercel)**: [https://main-portfolio-sand-iota.vercel.app/](https://main-portfolio-sand-iota.vercel.app/)
+**An interactive MERN-stack personal portfolio featuring glassmorphic 3D spring-tilt UI, holographic video backdrops, vector academic transcripts, Gemini AI project search, and a passcode-protected Admin CRUD portal.**
 
----
+[![Live Portfolio](https://img.shields.io/badge/Live-Vercel_App-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://main-portfolio-sand-iota.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=black)](https://tailwindcss.com/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-F97316?style=for-the-badge&logo=googlegemini&logoColor=white)](https://deepmind.google/technologies/gemini/)
 
-## 🎨 Key Features & Visual Mechanics
+[**View Live Portfolio**](https://main-portfolio-sand-iota.vercel.app/) · [**Report Bug**](https://github.com/sickykumar/main-portfolio/issues) · [**Request Feature**](https://github.com/sickykumar/main-portfolio/issues)
 
-### 1. Interactive 3D Spring-Tilt Cards
-- **Organic Inertia**: Project preview cards tilt dynamically following mouse coordinates using Framer Motion's `useMotionValue` and `useSpring` physics.
-- **Parallax Z-Depth**: Buttons and labels hover on a separate 3D plane, physically lifting off the thumbnail canvas when hovered.
-- **Dynamic Fallbacks**: Cards render Cloudinary-hosted image thumbnails if present, and dynamically fall back to an interactive Mock Browser Dashboard if empty.
-
-### 2. Detailed Biography Page (`/about`)
-- **3D Hero Avatar**: Interactive mouse-tilt profile card synced with daytime/nighttime background visual customizer nodes.
-- **Milestone Stats**: Animated numeric count-up stats representing key contributions (projects, contributions, technologies).
-- **Core Toolkits**: Clean grouped badges displaying tech stack categories (Frontend, Backend, Database, Cloud, Tools, AI) with dedicated Lucide vector icons.
-
-### 3. Academic Transcript Dashboard (`/education`)
-- **Verified Credentials**: A centralized academic dashboard grouping academic levels (Class 10, Diploma, B.Tech CSE) as premium, glowing glassmorphic cards.
-- **Vector Transcript Rendering**: Instead of rendering blurry raw scans, it draws crisp vector transcripts in the DOM inside a zoom-animated fullscreen modal.
-- **Watermarks & Privacy Redaction**: Automatically overlays diagonal verification text ("Sicky Kumar Portfolio / For Verification Only") and blurs sensitive inputs (Roll Numbers, Registration Numbers, Addresses, QR Verification Blocks).
-- **Scroll Locks**: Prevents body layout shifts and mouse scroll bleed when modals are active.
-
-### 4. Projects Catalog (`/projects`)
-- **Dynamic Catalog**: Fetches the complete project roster dynamically from MongoDB endpoints, maintaining full-fidelity search tags.
-- **AI Matchmaker Integration**: Provides a search assistant powered by Gemini 2.5 Flash to automatically match description queries with the developer's work.
-
-### 5. Passcode-Guarded Admin Portal (`/sicky-admin`)
-- **Session Verification**: Access is locked behind a custom single-passcode credential check (`ADMIN_PASSCODE`) validated by backend middleware and persisted via local browser storage.
-- **Secure File Stream**: Allows uploading PDF resume documents. The files are converted to Base64 strings and stored directly in MongoDB.
-- **REST Cloudinary Image Upload**: Drag-and-drop zones sign payloads dynamically using Node's native `crypto` module, uploading them straight to Cloudinary without exposing secrets.
-
-### 6. Theme-Aware Video Backdrops
-- **Dark Mode**: Loop-plays a screening of glowing neon holographic plexus particles (`hologram_bg.mp4`).
-- **Light Mode**: Color-tunes the day loop (`hologram_day.mp4`) with color inversion, saturation boosts, and soft blurs to ensure text readability without compromising aesthetics.
+</div>
 
 ---
 
-## 📂 Project Structure
+## Key Features & Visual Mechanics
 
-```bash
-portfolio/
+| Section / Route | Highlights |
+| --- | --- |
+| **3D Spring-Tilt Cards** | Mouse-tracked `useMotionValue` + `useSpring` physics with parallax Z-depth buttons and interactive mock-browser fallbacks |
+| **About (`/about`)** | 3D tilt hero avatar synced with day/night backdrops, animated milestone counters, and grouped tech stack badges |
+| **Education (`/education`)** | Class 10, Diploma & B.Tech CSE cards opening crisp DOM-rendered vector transcripts with verification watermarks and privacy redaction |
+| **Projects (`/projects`)** | Dynamic MongoDB-backed project catalog with full tag filtering and Gemini 2.5 Flash AI project matchmaker |
+| **Admin (`/sicky-admin`)** | Passcode-guarded (`ADMIN_PASSCODE`) CRUD dashboard with Base64 PDF resume upload to MongoDB and signed Cloudinary image uploads |
+| **Theme Video Backdrops** | Dark mode (`hologram_bg.mp4`) and color-tuned Light mode (`hologram_day.mp4`) ambient particle loops |
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 19, Vite 8, React Router 7, Tailwind CSS 3, Framer Motion 12, Lenis, Lucide React |
+| **Backend** | Node.js, Express 5, Mongoose 8, Helmet, CORS, Express Rate Limit, Express Validator, Compression, Nodemailer |
+| **AI, Cloud & Analytics** | Google Gemini 2.5 Flash, Cloudinary (signed uploads), Vercel Analytics & Speed Insights, Microsoft Clarity, GA4 |
+
+---
+
+## Project Structure
+
+```text
+main-portfolio/
 ├── .agents/
-│   └── AGENTS.md         # Project Guide & AI Rulebook
-├── frontend/             # React SPA (Vite, Tailwind, Framer Motion)
-│   ├── public/           # Static asset directory (videos, icons)
-│   ├── src/
-│   │   ├── api/          # Centralized API service requests
-│   │   ├── components/   # Reusable UI layouts and visual overlays
-│   │   ├── data/         # Static data layers (aboutData, educationData)
-│   │   ├── pages/        # Route page views (About, Education, Projects, Blog, Admin)
-│   │   ├── routes/       # Centralized route mapping rules
-│   │   └── App.jsx       # Client router and context wrapper
-│   └── package.json
-└── backend/              # Node.js, Express & MongoDB API Server
-    ├── config/           # Database configuration
-    ├── middleware/       # Passcode token validation handlers
-    ├── models/           # Mongoose MongoDB collections (Project, Profile)
-    ├── routes/           # CRUD API endpoint routes
-    ├── seed/             # Seeding configurations
-    └── server.js         # API Server entry point
+│   └── AGENTS.md        # Project guidelines
+├── backend/
+│   ├── config/          # Database configuration
+│   ├── middleware/      # Passcode token validation
+│   ├── models/          # Mongoose schemas (Project, Profile)
+│   ├── routes/          # Express REST API routes
+│   ├── seed/            # Database seeding scripts
+│   └── server.js        # Backend entry point
+├── frontend/
+│   ├── public/          # Static videos, icons & assets
+│   └── src/
+│       ├── api/         # Centralized API client
+│       ├── components/  # Reusable UI & 3D visual components
+│       ├── data/        # Static about & education data
+│       ├── pages/       # About, Education, Projects, Blog & Admin
+│       ├── routes/      # Route configuration
+│       └── App.jsx      # Router & theme wrapper
+└── vercel.json          # Vercel deployment configuration
 ```
 
 ---
 
-## 🛠️ Tech Stack & Integrations
+## Getting Started (Local Development)
 
-- **Frontend**: React.js, Vite, Tailwind CSS, Framer Motion, GSAP, Lenis, Lucide Icons.
-- **Backend**: Node.js, Express.js, MongoDB Atlas (Mongoose ORM).
-- **APIs & Clouds**: Google Gemini 2.5 Flash, Cloudinary REST Uploader.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sickykumar/main-portfolio.git
+cd main-portfolio
+```
+
+### 2. Backend setup
+
+Create `backend/.env`:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+PORT=5000
+ADMIN_PASSCODE=your_custom_passcode
+CLOUDINARY_CLOUD_NAME=your_cloudinary_name
+CLOUDINARY_API_KEY=your_cloudinary_key
+CLOUDINARY_API_SECRET=your_cloudinary_secret
+```
+
+Install dependencies, seed, and start:
+
+```bash
+cd backend
+npm install
+npm run seed
+npm run dev
+```
+
+### 3. Frontend setup
+
+```bash
+cd ../frontend
+npm install
+npm run dev
+```
+
+- Backend API: `http://localhost:5000`
+- Frontend App: `http://localhost:5173`
 
 ---
 
-## 💻 Installation & Quickstart
+## Author
 
-### 1. Backend Setup
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file in the `backend` folder:
-   ```env
-   MONGODB_URI=your_mongodb_connection_string
-   PORT=5000
-   ADMIN_PASSCODE=your_custom_passcode
-   CLOUDINARY_CLOUD_NAME=your_cloudinary_name
-   CLOUDINARY_API_KEY=your_cloudinary_key
-   CLOUDINARY_API_SECRET=your_cloudinary_secret
-   ```
-4. Seed the database:
-   ```bash
-   npm run seed
-   ```
-5. Start development watch server:
-   ```bash
-   npm run dev
-   ```
-
-### 2. Frontend Setup
-1. Navigate to the frontend directory:
-   ```bash
-   cd ../frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Access the portal at `http://localhost:5173`.
+Created by **[Sicky Kumar](https://sickykumar.in)** · Live Portfolio: **[main-portfolio-sand-iota.vercel.app](https://main-portfolio-sand-iota.vercel.app/)**
